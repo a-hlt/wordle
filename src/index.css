@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap');
+
+:root {
+  --bg-color: #121213;
+  --text-primary: #ffffff;
+  --text-secondary: #818384;
+  --correct: #538d4e;
+  --misplaced: #b59f3b;
+  --absent: #3a3a3c;
+  --border-color: #3a3a3c;
+  --accent: #ffffff;
+  --error: #e91e63;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  max-width: 500px;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+header {
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: 0.3em;
+  font-weight: 900;
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Wordle Grid */
+.grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 5px;
+  margin: 0 auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.cell {
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: border-color 0.1s ease;
+  user-select: none;
+}
+
+.cell.active {
+  border-color: #565758;
+}
+
+.cell.correct {
+  background-color: var(--correct);
+  border-color: var(--correct);
+  color: white;
+}
+
+.cell.misplaced {
+  background-color: var(--misplaced);
+  border-color: var(--misplaced);
+  color: white;
+}
+
+.cell.absent {
+  background-color: var(--absent);
+  border-color: var(--absent);
+  color: white;
+}
+
+.status-message {
+  text-align: center;
+  padding: 1.5rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.status-message.won {
+  border-color: var(--correct);
+  color: var(--correct);
+}
+
+.status-message.lost {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.status-message.error {
+  border: none;
+  color: var(--error);
+  font-size: 0.7rem;
+  padding: 0.5rem;
+}
+
+/* Hidden input */
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.instructions {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.restart-btn {
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  background: white;
+  color: black;
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.restart-btn:hover {
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.app-container {
+  animation: fadeIn 0.5s ease-in;
+  position: relative;
+}
+
+.dict-toggle-btn {
+  position: absolute;
+  right: -80px;
+  top: 10px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dict-toggle-btn:hover {
+  border-color: white;
+  color: white;
+}
+
+.dictionary-overlay {
+  position: absolute;
+  top: 60px;
+  right: -320px;
+  width: 300px;
+  background: #1a1a1b;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  z-index: 100;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.dictionary-content h3 {
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.word-item {
+  font-size: 0.7rem;
+  background: var(--absent);
+  padding: 2px 6px;
+  color: white;
+}
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+  .dict-toggle-btn {
+    position: static;
+    margin: -1rem auto 1rem;
+    width: fit-content;
+  }
+  
+  .dictionary-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    right: auto;
+  }
+}
+
